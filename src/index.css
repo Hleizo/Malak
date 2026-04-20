@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=Marcellus&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #f7efff;
+  background-color: #070714;
+  line-height: 1.48;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(169, 147, 255, 0.22), transparent 42%),
+    radial-gradient(circle at 78% 15%, rgba(255, 180, 228, 0.16), transparent 40%),
+    radial-gradient(circle at 50% 88%, rgba(122, 97, 204, 0.2), transparent 55%),
+    linear-gradient(160deg, #050511 0%, #0d0922 45%, #17122f 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.font-journal-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.01em;
+}
+
+.font-journal-accent {
+  font-family: 'Marcellus', Georgia, serif;
+}
+
+.glow-text {
+  text-shadow:
+    0 0 16px rgba(214, 199, 255, 0.56),
+    0 0 42px rgba(191, 165, 255, 0.34);
+}
+
+.glass-panel {
+  background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.05) 100%
+    ),
+    rgba(21, 16, 43, 0.72);
+  border: 1px solid rgba(223, 214, 255, 0.28);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    0 26px 85px rgba(10, 6, 24, 0.72),
+    0 0 44px rgba(173, 132, 255, 0.3);
+  backdrop-filter: blur(14px);
+}
+
+::selection {
+  background: rgba(205, 175, 255, 0.28);
+  color: #fff9ff;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+  65% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translate3d(0, 0, 0) scale(0.9) rotate(45deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(0, -16px, 0) scale(1.08) rotate(45deg);
+  }
+}
+
+@keyframes floatParticle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translate3d(
+        calc(var(--float-x, 0px) * -0.35),
+        calc(var(--float-y, 0px) * 0.08),
+        0
+      )
+      scale(0.96);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translate3d(var(--float-x, 0px), calc(var(--float-y, 0px) - 18px), 0)
+      scale(1.04);
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background:
+      radial-gradient(circle at 18% 16%, rgba(167, 142, 244, 0.22), transparent 46%),
+      radial-gradient(circle at 82% 12%, rgba(255, 183, 228, 0.13), transparent 42%),
+      linear-gradient(160deg, #060611 0%, #0e0924 48%, #171334 100%);
+  }
+
+  .glass-panel {
+    backdrop-filter: blur(11px);
+  }
+}
