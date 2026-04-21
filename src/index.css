@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=Marcellus&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Marcellus&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,8 +6,8 @@
 
 :root {
   color: #f7efff;
-  background-color: #070714;
-  line-height: 1.48;
+  background-color: #050713;
+  line-height: 1.5;
   font-family: 'Manrope', 'Segoe UI', sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -19,10 +19,10 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 16% 18%, rgba(169, 147, 255, 0.22), transparent 42%),
-    radial-gradient(circle at 78% 15%, rgba(255, 180, 228, 0.16), transparent 40%),
-    radial-gradient(circle at 50% 88%, rgba(122, 97, 204, 0.2), transparent 55%),
-    linear-gradient(160deg, #050511 0%, #0d0922 45%, #17122f 100%);
+    radial-gradient(circle at 18% 18%, rgba(161, 139, 251, 0.22), transparent 40%),
+    radial-gradient(circle at 82% 14%, rgba(255, 221, 173, 0.13), transparent 36%),
+    radial-gradient(circle at 50% 88%, rgba(112, 88, 187, 0.2), transparent 48%),
+    linear-gradient(160deg, #04050f 0%, #0a1020 42%, #11162a 100%);
 }
 
 #root {
@@ -36,6 +36,48 @@ body {
 
 .font-journal-accent {
   font-family: 'Marcellus', Georgia, serif;
+}
+
+.sky-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.01em;
+  text-shadow:
+    0 0 18px rgba(215, 198, 255, 0.42),
+    0 0 48px rgba(177, 149, 255, 0.16);
+}
+
+.sky-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.01em;
+}
+
+.sky-label {
+  font-family: 'Marcellus', Georgia, serif;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: rgba(234, 223, 255, 0.72);
+}
+
+.sky-panel {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%),
+    rgba(13, 17, 34, 0.8);
+  border: 1px solid rgba(223, 214, 255, 0.18);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    0 24px 76px rgba(5, 7, 16, 0.58),
+    0 0 36px rgba(164, 132, 255, 0.14);
+  backdrop-filter: blur(16px);
+}
+
+.sky-panel::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .glow-text {
@@ -113,12 +155,13 @@ body {
 @media (max-width: 640px) {
   body {
     background:
-      radial-gradient(circle at 18% 16%, rgba(167, 142, 244, 0.22), transparent 46%),
-      radial-gradient(circle at 82% 12%, rgba(255, 183, 228, 0.13), transparent 42%),
-      linear-gradient(160deg, #060611 0%, #0e0924 48%, #171334 100%);
+      radial-gradient(circle at 18% 16%, rgba(167, 142, 244, 0.2), transparent 44%),
+      radial-gradient(circle at 82% 12%, rgba(255, 223, 179, 0.1), transparent 40%),
+      linear-gradient(160deg, #050611 0%, #0b1122 48%, #12152a 100%);
   }
 
-  .glass-panel {
+  .glass-panel,
+  .sky-panel {
     backdrop-filter: blur(11px);
   }
 }

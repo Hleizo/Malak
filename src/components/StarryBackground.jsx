@@ -1,10 +1,4 @@
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from 'framer-motion'
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import { useEffect, useMemo } from 'react'
 
 const seededRandom = (seed) => {
@@ -30,13 +24,7 @@ const buildField = (count, minSize, maxSize, offset = 0) => {
   })
 }
 
-function StarryBackground({
-  className = '',
-  starCount = 80,
-  sparkleCount = 14,
-  particleCount = 8,
-  showMoon = true,
-}) {
+function StarryBackground({ className = '', starCount = 92, sparkleCount = 16, particleCount = 10, showMoon = true }) {
   const pointerX = useMotionValue(0)
   const pointerY = useMotionValue(0)
   const reduceMotion = useReducedMotion()
@@ -116,15 +104,12 @@ function StarryBackground({
   }, [pointerX, pointerY])
 
   return (
-    <div
-      className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`.trim()}
-      aria-hidden="true"
-    >
+    <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`.trim()} aria-hidden="true">
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 22% 24%, rgba(125, 94, 215, 0.26), transparent 42%), radial-gradient(circle at 82% 14%, rgba(255, 184, 223, 0.15), transparent 40%), radial-gradient(circle at 50% 80%, rgba(89, 67, 165, 0.26), transparent 50%), linear-gradient(165deg, #060610 0%, #0d0823 48%, #181334 100%)',
+            'radial-gradient(circle at 20% 18%, rgba(134, 104, 214, 0.26), transparent 38%), radial-gradient(circle at 78% 14%, rgba(255, 217, 173, 0.12), transparent 33%), radial-gradient(circle at 52% 78%, rgba(76, 58, 130, 0.24), transparent 46%), linear-gradient(165deg, #050611 0%, #0b1020 46%, #12162b 100%)',
         }}
       />
 
@@ -136,12 +121,12 @@ function StarryBackground({
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.19, 1, 0.22, 1] }}
         >
-          <div className="absolute -inset-4 rounded-full bg-[#d7c9ff]/25 blur-3xl" />
+          <div className="absolute -inset-4 rounded-full bg-[#d7c9ff]/18 blur-3xl" />
           <div
             className="absolute inset-0 rounded-full"
             style={{
               background:
-                'radial-gradient(circle at 34% 31%, rgba(255, 255, 255, 0.98) 0%, rgba(233, 219, 255, 0.92) 30%, rgba(193, 163, 247, 0.44) 58%, rgba(151, 120, 225, 0.06) 74%, rgba(151, 120, 225, 0) 78%)',
+                'radial-gradient(circle at 34% 31%, rgba(255, 255, 255, 0.94) 0%, rgba(235, 224, 255, 0.88) 28%, rgba(193, 163, 247, 0.42) 56%, rgba(151, 120, 225, 0.04) 74%, rgba(151, 120, 225, 0) 78%)',
             }}
           />
         </motion.div>
@@ -229,7 +214,7 @@ function StarryBackground({
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 42%, rgba(6, 4, 16, 0.68) 100%)',
+            'radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 42%, rgba(4, 5, 13, 0.72) 100%)',
         }}
       />
     </div>
