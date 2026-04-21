@@ -24,7 +24,7 @@ function NotesPanel({ onOpenNotes }) {
         </div>
 
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[10px] uppercase tracking-[0.18em] text-[#dfd1ee]/50">local only</span>
+          <span className="text-[10px] uppercase tracking-[0.18em] text-[#dfd1ee]/50">private</span>
 
           <motion.button
             type="button"

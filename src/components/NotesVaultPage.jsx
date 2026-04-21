@@ -60,7 +60,7 @@ function NotesVaultPage({ isOpen, onClose }) {
     const nextNotes = [
       { id: crypto.randomUUID(), text: value, createdAt: Date.now() },
       ...notes,
-    ].slice(0, 8)
+    ]
 
     setNotes(nextNotes)
     setDraft('')
@@ -96,13 +96,13 @@ function NotesVaultPage({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-4 top-4 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#eee3fa]/78 transition hover:border-[#ead8ff]/30 hover:bg-white/10 hover:text-[#fff8ff]"
+            className="absolute right-4 top-4 z-30 rounded-full border border-white/10 bg-[#1a1f3b]/72 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#eee3fa]/88 transition hover:border-[#ead8ff]/30 hover:bg-[#242b4f]/82 hover:text-[#fff8ff]"
           >
             close
           </button>
 
           {!isUnlocked ? (
-            <div className="relative mx-auto flex min-h-[26rem] w-full max-w-xl flex-col items-center justify-center text-center">
+            <div className="relative mx-auto flex min-h-[26rem] w-full max-w-xl flex-col items-center justify-center pt-10 text-center sm:pt-12">
               <p className="sky-label">notes</p>
               <h2 className="sky-title mt-3 text-4xl text-[#fbf5ff] sm:text-5xl">Tonight&apos;s Notes</h2>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#e9def7]/76">a quiet page behind a spell</p>
@@ -120,7 +120,7 @@ function NotesVaultPage({ isOpen, onClose }) {
                     onChange={(event) => setPassword(event.target.value)}
                     type="password"
                     placeholder="password"
-                    className="h-12 w-full rounded-[1.15rem] border border-white/8 bg-[#0a0d1a]/68 px-4 text-sm text-[#f6efff] outline-none placeholder:text-[#cbbfda]/50 focus:border-[#ead8ff]/35"
+                    className="h-12 w-full rounded-[1.15rem] border border-white/12 bg-[#121731] px-4 text-sm font-medium text-[#f8f3ff] outline-none placeholder:text-[#c7bbdc] focus:border-[#ead8ff]/55 focus:ring-1 focus:ring-[#ead8ff]/35"
                   />
                 </div>
 
@@ -140,24 +140,24 @@ function NotesVaultPage({ isOpen, onClose }) {
               </motion.form>
             </div>
           ) : (
-            <div className="relative grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-5">
+            <div className="relative grid gap-4 pt-10 sm:pt-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-5">
               <div className="rounded-[1.65rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.1),rgba(255,255,255,0.04)),rgba(10,12,24,0.64)] p-4 shadow-[0_22px_44px_rgba(5,7,16,0.28)] backdrop-blur-xl sm:p-5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="sky-heading text-2xl text-[#faf5ff]">Tonight&apos;s Notes</h3>
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#ddd0eb]/55">{noteCount}/8</span>
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#ddd0eb]/55">{noteCount}</span>
                 </div>
 
                 <textarea
                   value={draft}
-                  onChange={(event) => setDraft(event.target.value.slice(0, 140))}
-                  maxLength={140}
+                  onChange={(event) => setDraft(event.target.value.slice(0, 220))}
+                  maxLength={220}
                   rows={6}
                   placeholder="write a little note"
-                  className="mt-4 min-h-36 w-full resize-none rounded-[1.35rem] border border-white/8 bg-[#0a0d1a]/66 px-4 py-3 text-sm leading-relaxed text-[#f6efff] outline-none transition placeholder:text-[#cbbfda]/50 focus:border-[#e6d2ff]/35 focus:bg-[#0e1224]/88"
+                  className="mt-4 min-h-36 w-full resize-none rounded-[1.35rem] border border-white/12 bg-[#121731] px-4 py-3 text-sm leading-relaxed text-[#f8f3ff] outline-none transition placeholder:text-[#c7bbdc] focus:border-[#e6d2ff]/55 focus:ring-1 focus:ring-[#e6d2ff]/35"
                 />
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-[10px] uppercase tracking-[0.18em] text-[#ddd0eb]/52">140 chars max</span>
+                  <span className="text-[10px] uppercase tracking-[0.18em] text-[#ddd0eb]/52">220 chars max</span>
                   <motion.button
                     type="button"
                     onClick={handleSaveNote}
@@ -173,7 +173,13 @@ function NotesVaultPage({ isOpen, onClose }) {
               <div className="rounded-[1.65rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03)),rgba(10,12,24,0.58)] p-4 shadow-[0_22px_44px_rgba(5,7,16,0.22)] backdrop-blur-xl sm:p-5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="sky-heading text-2xl text-[#faf5ff]">Saved</h3>
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#ddd0eb]/55">local</span>
+                  <button
+                    type="button"
+                    onClick={() => setNotes([])}
+                    className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-[#e8d8f5]/70 transition hover:border-[#ead8ff]/35 hover:bg-white/10 hover:text-[#fff5ff]"
+                  >
+                    clear all
+                  </button>
                 </div>
 
                 <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -186,15 +192,15 @@ function NotesVaultPage({ isOpen, onClose }) {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.25 }}
                       >
-                        <p className="text-[10px] uppercase tracking-[0.22em] text-[#dfcfec]/55">{formatNoteTime(note.createdAt)}</p>
-                        <p className="mt-2 text-sm leading-relaxed text-[#f6efff]/90">{note.text}</p>
                         <button
                           type="button"
                           onClick={() => handleRemoveNote(note.id)}
-                          className="mt-3 text-[10px] uppercase tracking-[0.18em] text-[#e8d8f5]/55 transition hover:text-[#fff5ff]"
+                          className="absolute right-2 top-2 rounded-full border border-white/10 bg-white/5 px-2 py-1 text-[9px] uppercase tracking-[0.18em] text-[#eadcf6]/72 transition hover:border-[#f0ddff]/45 hover:bg-white/10 hover:text-[#fff5ff]"
                         >
-                          remove
+                          delete
                         </button>
+                        <p className="text-[10px] uppercase tracking-[0.22em] text-[#dfcfec]/55">{formatNoteTime(note.createdAt)}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-[#f6efff]/90">{note.text}</p>
                       </motion.article>
                     ))
                   ) : (

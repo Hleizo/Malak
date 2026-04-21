@@ -89,7 +89,19 @@ function InteractiveSkyField() {
     featuredStars.findIndex((star) => star.id === activeFactId),
   )
 
-  const activeBubbleSide = activeFactIndex > 2 ? 'right-4' : 'left-4'
+  const activeBubbleSideClass =
+    activeFactIndex > 2
+      ? 'sm:left-auto sm:right-4 sm:max-w-xs'
+      : 'sm:left-4 sm:right-auto sm:max-w-xs'
+
+  const activateStar = (starId) => {
+    setActiveFactId(starId)
+    setPulseFactId(starId)
+
+    window.setTimeout(() => {
+      setPulseFactId((current) => (current === starId ? '' : current))
+    }, 900)
+  }
 
   useEffect(() => {
     let frameId = null
@@ -136,7 +148,7 @@ function InteractiveSkyField() {
           ref={skyRef}
           className="relative flex min-h-[22rem] flex-1 items-center justify-center overflow-hidden rounded-[1.5rem] border border-white/8 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.08),transparent_40%),linear-gradient(180deg,rgba(12,16,34,0.55),rgba(5,8,18,0.82))]"
         >
-          <motion.div className="absolute inset-0" style={{ x: driftX, y: driftY }}>
+          <motion.div className="pointer-events-none absolute inset-0" style={{ x: driftX, y: driftY }}>
             {backgroundStars.map((star) => (
               <motion.span
                 key={star.id}
@@ -160,14 +172,10 @@ function InteractiveSkyField() {
               <motion.button
                 key={star.id}
                 type="button"
-                onClick={() => {
-                  setActiveFactId(star.id)
-                  setPulseFactId(star.id)
-
-                  window.setTimeout(() => {
-                    setPulseFactId((current) => (current === star.id ? '' : current))
-                  }, 900)
-                }}
+                onClick={() => activateStar(star.id)}
+                onPointerDown={() => activateStar(star.id)}
+                onDragStart={() => activateStar(star.id)}
+                onHoverStart={() => activateStar(star.id)}
                 className="group absolute h-8 w-8 cursor-grab rounded-full outline-none active:cursor-grabbing"
                 style={{ left: star.x, top: star.y }}
                 aria-label={`Reveal fact about ${star.label}`}
@@ -215,7 +223,7 @@ function InteractiveSkyField() {
           })}
 
           <motion.div
-            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(255,220,170,0.08),transparent_20%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(255,220,170,0.08),transparent_20%)]"
             animate={reduceMotion ? { opacity: 0.3 } : { opacity: [0.22, 0.48, 0.24] }}
             transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
           />
@@ -223,15 +231,15 @@ function InteractiveSkyField() {
           <AnimatePresence mode="wait">
             <motion.div
               key={activeFact.id}
-              className={`absolute bottom-4 ${activeBubbleSide} max-w-[17rem] rounded-[1.45rem] border border-[#f0e2ff]/16 bg-[linear-gradient(145deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04)),rgba(12,16,33,0.72)] px-4 py-3 text-left shadow-[0_18px_50px_rgba(5,7,16,0.45)] backdrop-blur-xl sm:max-w-xs`}
-              initial={{ opacity: 0, y: 16, scale: 0.94, filter: 'blur(4px)' }}
+              className={`pointer-events-none absolute bottom-3 left-3 right-3 max-w-none rounded-[1.25rem] border border-[#f0e2ff]/16 bg-[linear-gradient(145deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04)),rgba(12,16,33,0.72)] px-3 py-2.5 text-left shadow-[0_18px_50px_rgba(5,7,16,0.45)] backdrop-blur-md sm:bottom-4 sm:rounded-[1.45rem] sm:px-4 sm:py-3 ${activeBubbleSideClass}`}
+              initial={{ opacity: 0, y: 16, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.95, filter: 'blur(4px)' }}
+              exit={{ opacity: 0, y: 10, scale: 0.97 }}
               transition={{ duration: 0.28 }}
             >
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#fff0c7]/70 to-transparent" />
               <p className="text-[10px] uppercase tracking-[0.3em] text-[#f3e8c2]/75">{activeFact.label}</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#f2eaff]/84">{activeFact.fact}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#f2eaff]/84 sm:mt-2">{activeFact.fact}</p>
             </motion.div>
           </AnimatePresence>
         </div>

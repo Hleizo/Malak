@@ -1,8 +1,8 @@
-import ClosingSection from './ClosingSection'
 import InteractiveSkyField from './InteractiveSkyField'
 import LeoConstellation from './LeoConstellation'
 import NotesPanel from './NotesPanel'
 import NotesVaultPage from './NotesVaultPage'
+import StarCompanion from './StarCompanion'
 import StarryBackground from './StarryBackground'
 import { useState } from 'react'
 
@@ -20,7 +20,7 @@ function LandingPage() {
           <h1 className="sky-title text-5xl font-semibold leading-none text-[#fbf6ff] sm:text-7xl">
             Malak&apos;s Sky
           </h1>
-          <p className="max-w-xs text-sm leading-relaxed text-[#e8dbf7]/80 sm:max-w-sm sm:text-base">
+          <p className="rounded-full border border-[#ead9ff]/30 bg-[linear-gradient(135deg,rgba(255,255,255,0.14),rgba(255,255,255,0.05))] px-4 py-1.5 text-sm leading-relaxed text-[#f6eeff] shadow-[0_0_22px_rgba(200,172,255,0.28)] sm:text-base">
             born under August stars
           </p>
         </header>
@@ -33,9 +33,9 @@ function LandingPage() {
             <NotesPanel onOpenNotes={() => setIsNotesOpen(true)} />
           </div>
         </section>
-
-        <ClosingSection />
       </main>
+
+      <StarCompanion />
 
       <NotesVaultPage isOpen={isNotesOpen} onClose={() => setIsNotesOpen(false)} />
     </div>
